@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-code-rts-sounds",
+  "description": "Warcraft, StarCraft, and Star Trek sound effects for Claude Code events",
+  "owner": {
+    "name": "Douglas"
+  },
+  "plugins": [
+    {
+      "name": "rts-sounds",
+      "description": "Warcraft Peon, StarCraft SCV, and Star Trek TNG sound effects — randomly played on session events",
+      "source": "./plugins/rts-sounds",
+      "category": "productivity"
+    }
+  ]
+}
