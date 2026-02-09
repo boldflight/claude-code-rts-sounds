@@ -5,7 +5,7 @@
   "author": {
     "name": "Douglas"
   },
-  "repository": "https://github.com/douglas/claude-code-rts-sounds",
+  "repository": "https://github.com/boldflight/claude-code-rts-sounds",
   "license": "MIT",
   "keywords": ["sounds", "audio", "warcraft", "starcraft", "startrek", "hooks", "notifications"]
 }

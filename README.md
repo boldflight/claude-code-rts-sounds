@@ -18,7 +18,7 @@ Inspired by [this tweet](https://x.com/delba_oliveira/status/2020515023412744477
 
 ```bash
 # Add as a marketplace (once)
-/plugin marketplace add douglas/claude-code-rts-sounds
+/plugin marketplace add boldflight/claude-code-rts-sounds
 
 # Install
 /plugin install rts-sounds@claude-code-rts-sounds
@@ -27,7 +27,7 @@ Inspired by [this tweet](https://x.com/delba_oliveira/status/2020515023412744477
 Or test locally:
 
 ```bash
-git clone https://github.com/douglas/claude-code-rts-sounds.git
+git clone https://github.com/boldflight/claude-code-rts-sounds.git
 claude --plugin-dir ./claude-code-rts-sounds
 ```
 
