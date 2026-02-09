@@ -1,0 +1,11 @@
+{
+  "name": "rts-sounds",
+  "version": "1.0.0",
+  "description": "Warcraft Peon, StarCraft SCV, and Star Trek TNG sounds for Claude Code — randomly played on session start, prompt submit, notifications, task completion, and errors.",
+  "author": {
+    "name": "Douglas"
+  },
+  "repository": "https://github.com/douglas/claude-code-rts-sounds",
+  "license": "MIT",
+  "keywords": ["sounds", "audio", "warcraft", "starcraft", "startrek", "hooks", "notifications"]
+}
