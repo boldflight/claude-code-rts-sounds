@@ -1,0 +1,12 @@
+{
+  "name": "trek",
+  "display_name": "Star Trek TNG",
+  "categories": {
+    "ready": ["TrekChirp.wav"],
+    "yes": ["TrekBeep5.wav", "TrekBeep1.wav"],
+    "what": ["TrekHail.wav", "TrekAlertUser.wav"],
+    "complete": ["TrekProgramComplete.wav", "TrekDataTransmitted.wav"],
+    "error": ["TrekBeep55.wav", "TrekRedAlert.wav"],
+    "beep": ["TrekBeep1.wav", "TrekBeep5.wav", "TrekBeep10.wav", "TrekWorking.wav"]
+  }
+}

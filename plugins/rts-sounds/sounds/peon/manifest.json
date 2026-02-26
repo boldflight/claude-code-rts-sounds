@@ -1,0 +1,12 @@
+{
+  "name": "peon",
+  "display_name": "Warcraft Peon",
+  "categories": {
+    "ready": ["PeonReady1.wav"],
+    "yes": ["PeonYes1.wav", "PeonYes2.wav", "PeonYes3.wav"],
+    "what": ["PeonWhat1.wav", "PeonWhat3.wav"],
+    "complete": ["PeonBuildingComplete1.wav"],
+    "error": ["PeonPissed1.wav"],
+    "spam": ["PeonYesAttack1.wav"]
+  }
+}

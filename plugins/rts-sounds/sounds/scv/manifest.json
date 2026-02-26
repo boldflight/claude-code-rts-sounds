@@ -1,0 +1,12 @@
+{
+  "name": "scv",
+  "display_name": "StarCraft SCV",
+  "categories": {
+    "ready": ["SCVReady1.wav"],
+    "yes": ["SCVYes1.wav", "SCVYes2.wav", "SCVYes3.wav"],
+    "what": ["SCVWhat1.wav", "SCVWhat2.wav", "SCVWhat3.wav", "SCVWhat4.wav"],
+    "complete": ["SCVComplete1.wav"],
+    "error": ["SCVError1.wav", "SCVError2.wav", "SCVErr1.wav", "SCVErr2.wav"],
+    "spam": ["SCVPissed1.wav", "SCVPissed2.wav", "SCVPissed3.wav"]
+  }
+}
