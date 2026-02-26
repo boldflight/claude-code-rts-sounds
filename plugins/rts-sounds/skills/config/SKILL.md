@@ -28,6 +28,7 @@ Read `~/.claude/rts-sounds.json` using the Read tool. If the file doesn't exist,
 - **volume** (0.0–1.0): Sound volume. Example: `0.5`
 - **pack** (`mixed`, `peon`, `scv`, `trek`): Which sound universe to use. `mixed` picks randomly from all.
 - **headphones_only** (true/false): Only play when headphones/external audio detected (macOS).
+- **use_sound_effects_device** (true/false): Route through macOS Sound Effects device instead of default output. Keeps notification sounds separate from music. macOS only.
 - **categories**: Toggle individual events:
   - `ready` — session start
   - `yes` — prompt submitted
@@ -42,6 +43,7 @@ Read `~/.claude/rts-sounds.json` using the Read tool. If the file doesn't exist,
   "volume": 0.7,
   "pack": "mixed",
   "headphones_only": false,
+  "use_sound_effects_device": false,
   "categories": {
     "ready": true,
     "yes": true,

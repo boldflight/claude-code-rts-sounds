@@ -25,6 +25,7 @@ EVENT="${1:-}"
 VOLUME="0.7"
 PACK="mixed"
 HEADPHONES_ONLY="false"
+USE_SFX_DEVICE="false"
 CAT_ENABLED="true"
 
 if [ -f "$CONFIG_FILE" ]; then
@@ -39,6 +40,10 @@ if [ -f "$CONFIG_FILE" ]; then
   # Extract headphones_only
   val=$(grep -o '"headphones_only"[[:space:]]*:[[:space:]]*[a-z]*' "$CONFIG_FILE" | head -1 | grep -o '[a-z]*$')
   [ -n "$val" ] && HEADPHONES_ONLY="$val"
+
+  # Extract use_sound_effects_device
+  val=$(grep -o '"use_sound_effects_device"[[:space:]]*:[[:space:]]*[a-z]*' "$CONFIG_FILE" | head -1 | grep -o '[a-z]*$') || true
+  [ -n "${val:-}" ] && USE_SFX_DEVICE="$val"
 
   # Check if this event category is disabled
   # Look for "ready": false (etc) — match the event name as a key
@@ -130,7 +135,16 @@ echo "$FILE" > "$LAST_SOUND_FILE" 2>/dev/null
 # --- Play with volume ---
 case "$(uname)" in
   Darwin)
-    afplay -v "$VOLUME" "$FILE" & ;;
+    if [ "$USE_SFX_DEVICE" = "true" ]; then
+      sfx_device=$(defaults read com.apple.systemsound "com.apple.sound.beep.sound.output" 2>/dev/null | tr -d '"' || true)
+      if [ -n "${sfx_device:-}" ]; then
+        afplay -v "$VOLUME" --audio-device "$sfx_device" "$FILE" &
+      else
+        afplay -v "$VOLUME" "$FILE" &
+      fi
+    else
+      afplay -v "$VOLUME" "$FILE" &
+    fi ;;
   Linux)
     # paplay volume is 0-65536, convert from 0.0-1.0
     if command -v paplay &>/dev/null; then
