@@ -13,6 +13,7 @@ SOUNDS_DIR="$SCRIPT_DIR/../sounds"
 CONFIG_FILE="$HOME/.claude/rts-sounds.json"
 MUTE_FILE="$HOME/.claude/rts-muted"
 LAST_SOUND_FILE="$HOME/.claude/.rts-last-sound"
+SPAM_FILE="$HOME/.claude/.rts-spam-times"
 
 EVENT="${1:-}"
 [ -z "$EVENT" ] && exit 0
@@ -53,6 +54,42 @@ fi
 
 # --- Category check ---
 [ "$CAT_ENABLED" = "false" ] && exit 0
+
+# --- Spam detection (only for "yes" event) ---
+if [ "$EVENT" = "yes" ]; then
+  now=$(date +%s)
+  threshold=3
+  window=10
+
+  # Append current timestamp
+  echo "$now" >> "$SPAM_FILE" 2>/dev/null
+
+  # Count recent timestamps within window
+  recent=0
+  if [ -f "$SPAM_FILE" ]; then
+    while IFS= read -r ts; do
+      [ -z "$ts" ] && continue
+      diff=$((now - ts))
+      if [ "$diff" -le "$window" ]; then
+        recent=$((recent + 1))
+      fi
+    done < "$SPAM_FILE"
+
+    # Prune old entries (keep only those within window)
+    tmpfile=$(mktemp)
+    while IFS= read -r ts; do
+      [ -z "$ts" ] && continue
+      diff=$((now - ts))
+      [ "$diff" -le "$window" ] && echo "$ts"
+    done < "$SPAM_FILE" > "$tmpfile"
+    mv "$tmpfile" "$SPAM_FILE"
+  fi
+
+  # Switch to spam category if threshold exceeded
+  if [ "$recent" -ge "$threshold" ]; then
+    EVENT="spam"
+  fi
+fi
 
 # --- Headphones-only check (macOS only) ---
 if [ "$HEADPHONES_ONLY" = "true" ] && [ "$(uname)" = "Darwin" ]; then
