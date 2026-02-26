@@ -47,6 +47,18 @@ If you prefer not to use the plugin system, copy the sounds and script to `~/.cl
 }
 ```
 
+## Mute
+
+```bash
+# Mute all sessions (including background agents)
+touch ~/.claude/rts-muted
+
+# Unmute
+rm ~/.claude/rts-muted
+```
+
+Takes effect immediately — no restart needed.
+
 ## Add Your Own Sounds
 
 Drop `.wav` files into the appropriate `sounds/` subdirectory:

@@ -8,6 +8,11 @@
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 SOUNDS_DIR="$SCRIPT_DIR/../sounds"
+MUTE_FILE="$HOME/.claude/rts-muted"
+
+# Mute mode: exit silently if mute file exists
+# Toggle with: touch ~/.claude/rts-muted | rm ~/.claude/rts-muted
+[ -f "$MUTE_FILE" ] && exit 0
 
 EVENT="$1"
 [ -z "$EVENT" ] && exit 0
